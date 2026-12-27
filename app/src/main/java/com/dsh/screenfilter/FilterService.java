@@ -160,7 +160,7 @@ public final class FilterService extends Service {
                             mirror=projection.createVirtualDisplay("屏滤",width,height,dpi,
                                     DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,input,null,main);
                             if(mirror==null)throw new IllegalStateException("无法建立共享显示");
-                            show(false);
+                            show(true);
                         }catch(RuntimeException e){failed(e);}
                     }
                     public void error(String reason){finish(reason);}
@@ -238,6 +238,8 @@ public final class FilterService extends Service {
         if(!texture){
             SurfaceView surface=new SurfaceView(this);
             surface.setZOrderOnTop(true);
+            surface.setClickable(false);
+            surface.setEnabled(false);
             surface.setSecure(true);
             surface.getHolder().setFormat(PixelFormat.TRANSLUCENT);
             surface.getHolder().addCallback(new SurfaceHolder.Callback(){
